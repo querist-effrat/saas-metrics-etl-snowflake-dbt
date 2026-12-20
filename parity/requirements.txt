@@ -1,0 +1,5 @@
+# Runner client: pythonnet loads the ADOMD.NET client that ships with Power BI Desktop
+# (Microsoft.PowerBI.AdomdClient.dll). Chosen over pyadomd because pyadomd looks for the
+# Microsoft.AnalysisServices.AdomdClient assembly by name, which Desktop does not install.
+# Only the runner needs it: the generator, the comparison and the tests use the standard library.
+pythonnet>=3.0.4

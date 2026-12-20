@@ -1,0 +1,318 @@
+{
+  "page": {
+    "id": "f1a3c5e7092b4d6e8a10",
+    "slug": "retention",
+    "displayName": "Retention",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "retention_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "retention-16fa0bc4b6",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_by_region"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "NDR",
+        "GDR",
+        "Customers 12 Months Earlier",
+        "Minimum Sample"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"NDR\", [NDR],\n    \"GDR\", [GDR],\n    \"Customers 12 Months Earlier\", [Customers 12 Months Earlier],\n    \"Minimum Sample\", [Minimum Sample]\n)"
+    },
+    {
+      "id": "retention-4260139d82",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_segment_industry"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Retention Segment[Group]"
+      ],
+      "measures": [
+        "Retention Segment Customers",
+        "Retention Segment Sort Key",
+        "Retention Segment NDR",
+        "Retention Segment GDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Industry\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Retention Segment'[Group],\n    KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Industry\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Retention Segment Customers\", [Retention Segment Customers],\n    \"Retention Segment Sort Key\", [Retention Segment Sort Key],\n    \"Retention Segment NDR\", [Retention Segment NDR],\n    \"Retention Segment GDR\", [Retention Segment GDR]\n)"
+    },
+    {
+      "id": "retention-57c15c6656",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_kpi_churn"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Customer Churn"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Customer churn\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H11\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Customer Churn\", [Customer Churn]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Customer churn\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H11\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-65b9c3dbbe",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_kpi_renewals"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Up for Renewal"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H33\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Up for Renewal\", [ARR Up for Renewal]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H33\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-84f30e8a0e",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_ndr_bridge"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [],
+      "measures": [
+        "Retention Bridge Opening",
+        "Retention Bridge Expansion",
+        "Retention Bridge Contraction",
+        "Retention Bridge Churn",
+        "NDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Retention Bridge Opening\", [Retention Bridge Opening],\n    \"Retention Bridge Expansion\", [Retention Bridge Expansion],\n    \"Retention Bridge Contraction\", [Retention Bridge Contraction],\n    \"Retention Bridge Churn\", [Retention Bridge Churn],\n    \"NDR\", [NDR]\n),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-9d8ea0442a",
+      "kinds": [
+        "default"
+      ],
+      "page": "Retention",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "NDR",
+        "GDR",
+        "Customers 12 Months Earlier",
+        "Minimum Sample",
+        "ARR",
+        "Customer Churn",
+        "ARR Up for Renewal",
+        "Retention Bridge Opening",
+        "Retention Bridge Expansion",
+        "Retention Bridge Contraction",
+        "Retention Bridge Churn",
+        "Retention Segment Customers",
+        "Retention Segment Sort Key",
+        "Retention Segment NDR",
+        "Retention Segment GDR",
+        "Retention NDR Last 8 Quarters",
+        "Retention GDR Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"NDR\", [NDR],\n    \"GDR\", [GDR],\n    \"Customers 12 Months Earlier\", [Customers 12 Months Earlier],\n    \"Minimum Sample\", [Minimum Sample],\n    \"ARR\", [ARR],\n    \"Customer Churn\", [Customer Churn],\n    \"ARR Up for Renewal\", [ARR Up for Renewal],\n    \"Retention Bridge Opening\", [Retention Bridge Opening],\n    \"Retention Bridge Expansion\", [Retention Bridge Expansion],\n    \"Retention Bridge Contraction\", [Retention Bridge Contraction],\n    \"Retention Bridge Churn\", [Retention Bridge Churn],\n    \"Retention Segment Customers\", [Retention Segment Customers],\n    \"Retention Segment Sort Key\", [Retention Segment Sort Key],\n    \"Retention Segment NDR\", [Retention Segment NDR],\n    \"Retention Segment GDR\", [Retention Segment GDR],\n    \"Retention NDR Last 8 Quarters\", [Retention NDR Last 8 Quarters],\n    \"Retention GDR Last 8 Quarters\", [Retention GDR Last 8 Quarters]\n),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-a0181d36f3",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_segment_size"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Retention Segment[Group]"
+      ],
+      "measures": [
+        "Retention Segment Customers",
+        "Retention Segment Sort Key",
+        "Retention Segment NDR",
+        "Retention Segment GDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Retention Segment'[Group],\n    KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Retention Segment Customers\", [Retention Segment Customers],\n    \"Retention Segment Sort Key\", [Retention Segment Sort Key],\n    \"Retention Segment NDR\", [Retention Segment NDR],\n    \"Retention Segment GDR\", [Retention Segment GDR]\n)"
+    },
+    {
+      "id": "retention-ac08e6fbe1",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Retention NDR Last 8 Quarters",
+        "Retention GDR Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Retention NDR Last 8 Quarters\", [Retention NDR Last 8 Quarters],\n    \"Retention GDR Last 8 Quarters\", [Retention GDR Last 8 Quarters]\n)"
+    },
+    {
+      "id": "retention-e21809be18",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_kpi_arr"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H10\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR\", [ARR]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H10\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-e3eb345db7",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_kpi_gdr"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "GDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"GDR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H32\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"GDR\", [GDR]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"GDR\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H32\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-e7ca47ee4b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_kpi_ndr"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "NDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"NDR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H12\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"NDR\", [NDR]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"NDR\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H12\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "retention-ec0461e67b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Retention",
+      "visuals": [
+        "retention_segment_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Retention Segment[Group]"
+      ],
+      "measures": [
+        "Retention Segment Customers",
+        "Retention Segment Sort Key",
+        "Retention Segment NDR",
+        "Retention Segment GDR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Retention Segment'[Group],\n    KEEPFILTERS(FILTER(ALL('Retention Segment'[Factor]), 'Retention Segment'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Retention Segment Customers\", [Retention Segment Customers],\n    \"Retention Segment Sort Key\", [Retention Segment Sort Key],\n    \"Retention Segment NDR\", [Retention Segment NDR],\n    \"Retention Segment GDR\", [Retention Segment GDR]\n)"
+    }
+  ],
+  "skipped": []
+}

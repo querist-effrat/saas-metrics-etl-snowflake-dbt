@@ -1,0 +1,252 @@
+{
+  "page": {
+    "id": "e7b2d05a91c34f68a4d9",
+    "slug": "bookings",
+    "displayName": "Bookings",
+    "hidden": false
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "bookings-138e960f43",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_by_quarter"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "opportunity[Close Year]",
+        "opportunity[Close Quarter Number]",
+        "opportunity[Type Group]"
+      ],
+      "measures": [
+        "Bookings Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Close Year],\n    'opportunity'[Close Quarter Number],\n    'opportunity'[Type Group],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"})),\n    \"Bookings Last 8 Quarters\", [Bookings Last 8 Quarters]\n)"
+    },
+    {
+      "id": "bookings-16f8a28a3a",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_attainment"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "opportunity[Close Year]",
+        "opportunity[Close Quarter Number]"
+      ],
+      "measures": [
+        "Quota Attainment Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Close Year],\n    'opportunity'[Close Quarter Number],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"})),\n    \"Quota Attainment Last 8 Quarters\", [Quota Attainment Last 8 Quarters]\n)"
+    },
+    {
+      "id": "bookings-2c480b5cd7",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_kpi_renewal"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Renewal Bookings Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H31\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Renewal Bookings Card Value\", [Renewal Bookings Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H31\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    },
+    {
+      "id": "bookings-7c9584fd5f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_kpi_total"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Bookings Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Bookings change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H03\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Bookings Card Value\", [Bookings Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Bookings change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H03\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    },
+    {
+      "id": "bookings-b2cbcce6d3",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_won_deals"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "opportunity[Name]",
+        "account[Name]",
+        "opportunity[Type]",
+        "account[Region__c]",
+        "opportunity[CloseDate]"
+      ],
+      "measures": [
+        "Won Amount In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Name],\n    'account'[Name],\n    'opportunity'[Type],\n    'account'[Region__c],\n    'opportunity'[CloseDate],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"})),\n    \"Won Amount In Context\", [Won Amount In Context]\n)"
+    },
+    {
+      "id": "bookings-c0db6d02e6",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_kpi_new"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "New Bookings Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"New business change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H02\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"New Bookings Card Value\", [New Bookings Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"New business change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H02\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    },
+    {
+      "id": "bookings-e47a2f518d",
+      "kinds": [
+        "default"
+      ],
+      "page": "Bookings",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Quota Attainment Last 8 Quarters",
+        "Bookings Last 8 Quarters",
+        "Bookings In Context",
+        "Quota In Context",
+        "Quota Attainment In Context",
+        "Net Expansion Card Value",
+        "New Bookings Card Value",
+        "Renewal Bookings Card Value",
+        "Bookings Card Value",
+        "Won Amount In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Quota Attainment Last 8 Quarters\", [Quota Attainment Last 8 Quarters],\n    \"Bookings Last 8 Quarters\", [Bookings Last 8 Quarters],\n    \"Bookings In Context\", [Bookings In Context],\n    \"Quota In Context\", [Quota In Context],\n    \"Quota Attainment In Context\", [Quota Attainment In Context],\n    \"Net Expansion Card Value\", [Net Expansion Card Value],\n    \"New Bookings Card Value\", [New Bookings Card Value],\n    \"Renewal Bookings Card Value\", [Renewal Bookings Card Value],\n    \"Bookings Card Value\", [Bookings Card Value],\n    \"Won Amount In Context\", [Won Amount In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    },
+    {
+      "id": "bookings-f341c90aca",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_kpi_expansion"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Net Expansion Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Net expansion change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H30\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Net Expansion Card Value\", [Net Expansion Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Net expansion change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H30\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    },
+    {
+      "id": "bookings-fae998848a",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_by_region"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Bookings In Context",
+        "Quota In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"})),\n    \"Bookings In Context\", [Bookings In Context],\n    \"Quota In Context\", [Quota In Context]\n)"
+    },
+    {
+      "id": "bookings-fe330fec13",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Bookings",
+      "visuals": [
+        "bookings_kpi_attainment"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Quota Attainment In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Quota attainment\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H01\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Quota Attainment In Context\", [Quota Attainment In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Quota attainment\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H01\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Bookings\"}))\n)"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,213 @@
+{
+  "page": {
+    "id": "a7c9ebfd658143a4e076",
+    "slug": "cac-explorer",
+    "displayName": "CAC explorer",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "cac_assume_inflation",
+    "cac_assume_real",
+    "cac_assume_winback",
+    "cac_filter_lag",
+    "cac_filter_margin",
+    "cac_filter_window",
+    "cac_metric_switch"
+  ],
+  "queries": [
+    {
+      "id": "cac-explorer-39b5f8f974",
+      "kinds": [
+        "default"
+      ],
+      "page": "CAC explorer",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "CAC Explorer CAC by Lag",
+        "CAC Explorer Cohort Customers",
+        "CAC Explorer Cohort S&M",
+        "CAC Explorer Cohort Gross Margin",
+        "CAC Explorer Cohort Payback Curve",
+        "CAC S&M",
+        "# New Business Opportunities Created",
+        "S&M per Opportunity Created",
+        "CAC New Customers",
+        "CAC",
+        "CAC Explorer Metric Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"CAC Explorer CAC by Lag\", [CAC Explorer CAC by Lag],\n    \"CAC Explorer Cohort Customers\", [CAC Explorer Cohort Customers],\n    \"CAC Explorer Cohort S&M\", [CAC Explorer Cohort S&M],\n    \"CAC Explorer Cohort Gross Margin\", [CAC Explorer Cohort Gross Margin],\n    \"CAC Explorer Cohort Payback Curve\", [CAC Explorer Cohort Payback Curve],\n    \"CAC S&M\", [CAC S&M],\n    \"# New Business Opportunities Created\", [# New Business Opportunities Created],\n    \"S&M per Opportunity Created\", [S&M per Opportunity Created],\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC\", [CAC],\n    \"CAC Explorer Metric Value\", [CAC Explorer Metric Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "cac-explorer-49fe52a563",
+      "kinds": [
+        "visual"
+      ],
+      "page": "CAC explorer",
+      "visuals": [
+        "cac_cost_per"
+      ],
+      "visual_types": [
+        "pivotTable"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "CAC S&M",
+        "# New Business Opportunities Created",
+        "S&M per Opportunity Created",
+        "CAC New Customers",
+        "CAC"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC S&M\", [CAC S&M],\n    \"# New Business Opportunities Created\", [# New Business Opportunities Created],\n    \"S&M per Opportunity Created\", [S&M per Opportunity Created],\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC\", [CAC]\n)"
+    },
+    {
+      "id": "cac-explorer-5851980b45",
+      "kinds": [
+        "visual"
+      ],
+      "page": "CAC explorer",
+      "visuals": [
+        "cac_by_lag"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "CAC Explorer Lag[Lag Months]"
+      ],
+      "measures": [
+        "CAC Explorer CAC by Lag"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'CAC Explorer Lag'[Lag Months],\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC Explorer CAC by Lag\", [CAC Explorer CAC by Lag]\n)"
+    },
+    {
+      "id": "cac-explorer-70cad27973",
+      "kinds": [
+        "visual"
+      ],
+      "page": "CAC explorer",
+      "visuals": [
+        "cac_trend_total"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "CAC New Customers",
+        "CAC S&M",
+        "CAC Explorer Metric Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC S&M\", [CAC S&M],\n    \"CAC Explorer Metric Value\", [CAC Explorer Metric Value]\n)"
+    },
+    {
+      "id": "cac-explorer-cce6676fe8",
+      "kinds": [
+        "visual"
+      ],
+      "page": "CAC explorer",
+      "visuals": [
+        "cac_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]",
+        "account[Region__c]"
+      ],
+      "measures": [
+        "CAC New Customers",
+        "CAC S&M",
+        "CAC Explorer Metric Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC S&M\", [CAC S&M],\n    \"CAC Explorer Metric Value\", [CAC Explorer Metric Value]\n)"
+    },
+    {
+      "id": "cac-explorer-e2a4b1d2dc",
+      "kinds": [
+        "visual"
+      ],
+      "page": "CAC explorer",
+      "visuals": [
+        "cac_cohort_payback"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "CAC Explorer Months Since Acquisition[Month]",
+        "CAC Explorer Cohort Year[Cohort Series]"
+      ],
+      "measures": [
+        "CAC Explorer Cohort Customers",
+        "CAC Explorer Cohort S&M",
+        "CAC Explorer Cohort Gross Margin",
+        "CAC Explorer Cohort Payback Curve"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'CAC Explorer Months Since Acquisition'[Month],\n    'CAC Explorer Cohort Year'[Cohort Series],\n    KEEPFILTERS(FILTER(ALL('CAC Explorer Metric'[Metric]), 'CAC Explorer Metric'[Metric] IN {\"Blended CAC\"})),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC Explorer Cohort Customers\", [CAC Explorer Cohort Customers],\n    \"CAC Explorer Cohort S&M\", [CAC Explorer Cohort S&M],\n    \"CAC Explorer Cohort Gross Margin\", [CAC Explorer Cohort Gross Margin],\n    \"CAC Explorer Cohort Payback Curve\", [CAC Explorer Cohort Payback Curve]\n)"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,321 @@
+{
+  "page": {
+    "id": "b2d4f6a8103c4e5f9b21",
+    "slug": "efficiency",
+    "displayName": "Efficiency",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "efficiency_assume_inflation",
+    "efficiency_assume_lag",
+    "efficiency_assume_margin",
+    "efficiency_assume_real",
+    "efficiency_assume_winback",
+    "efficiency_assume_window"
+  ],
+  "queries": [
+    {
+      "id": "efficiency-101bf4b451",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_kpi_cac"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Efficiency CAC Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"CAC change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H04\"}))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Efficiency CAC Card Value\", [Efficiency CAC Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"CAC change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H04\"})),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "efficiency-12a31a8a14",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_payback_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Efficiency CAC Payback by Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Efficiency CAC Payback by Quarter\", [Efficiency CAC Payback by Quarter]\n)"
+    },
+    {
+      "id": "efficiency-5222548524",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_kpi_ltv_cac"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Efficiency LTV CAC Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"LTV:CAC\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H05\"}))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Efficiency LTV CAC Card Value\", [Efficiency LTV CAC Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"LTV:CAC\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H05\"})),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "efficiency-64854c99cf",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_sm_vs_new_arr"
+      ],
+      "visual_types": [
+        "lineClusteredColumnComboChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Efficiency S&M by Quarter",
+        "Efficiency New ARR by Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Efficiency S&M by Quarter\", [Efficiency S&M by Quarter],\n    \"Efficiency New ARR by Quarter\", [Efficiency New ARR by Quarter]\n)"
+    },
+    {
+      "id": "efficiency-9c3388f82b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_by_region"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "CAC S&M",
+        "CAC New Customers",
+        "CAC New ARR",
+        "CAC",
+        "CAC Payback Months",
+        "S&M per New ARR",
+        "LTV:CAC"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"CAC S&M\", [CAC S&M],\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC New ARR\", [CAC New ARR],\n    \"CAC\", [CAC],\n    \"CAC Payback Months\", [CAC Payback Months],\n    \"S&M per New ARR\", [S&M per New ARR],\n    \"LTV:CAC\", [LTV:CAC]\n)"
+    },
+    {
+      "id": "efficiency-9eed431633",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_kpi_sm_share"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Efficiency S&M Share Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"S&M share change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H20\"}))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Efficiency S&M Share Card Value\", [Efficiency S&M Share Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"S&M share change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H20\"})),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "efficiency-ac714f8544",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_kpi_payback"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Efficiency CAC Payback Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"CAC payback\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H06\"}))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Efficiency CAC Payback Card Value\", [Efficiency CAC Payback Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"CAC payback\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H06\"})),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "efficiency-c6e10f292e",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_kpi_magic"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Efficiency Magic Number Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Magic number\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H19\"}))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Efficiency Magic Number Card Value\", [Efficiency Magic Number Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Magic number\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H19\"})),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "efficiency-e39a2fa50c",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Efficiency",
+      "visuals": [
+        "efficiency_share_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Efficiency New Customers Share of Total",
+        "Efficiency S&M Share of Total",
+        "Efficiency New ARR Share of Total"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Efficiency New Customers Share of Total\", [Efficiency New Customers Share of Total],\n    \"Efficiency S&M Share of Total\", [Efficiency S&M Share of Total],\n    \"Efficiency New ARR Share of Total\", [Efficiency New ARR Share of Total]\n)"
+    },
+    {
+      "id": "efficiency-e9c6ed326d",
+      "kinds": [
+        "default"
+      ],
+      "page": "Efficiency",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "CAC S&M",
+        "CAC New Customers",
+        "CAC New ARR",
+        "CAC",
+        "CAC Payback Months",
+        "S&M per New ARR",
+        "LTV:CAC",
+        "Efficiency CAC Card Value",
+        "Efficiency LTV CAC Card Value",
+        "Efficiency Magic Number Card Value",
+        "Efficiency CAC Payback Card Value",
+        "Efficiency S&M Share Card Value",
+        "Efficiency CAC Payback by Quarter",
+        "Efficiency New Customers Share of Total",
+        "Efficiency S&M Share of Total",
+        "Efficiency New ARR Share of Total",
+        "Efficiency S&M by Quarter",
+        "Efficiency New ARR by Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"CAC S&M\", [CAC S&M],\n    \"CAC New Customers\", [CAC New Customers],\n    \"CAC New ARR\", [CAC New ARR],\n    \"CAC\", [CAC],\n    \"CAC Payback Months\", [CAC Payback Months],\n    \"S&M per New ARR\", [S&M per New ARR],\n    \"LTV:CAC\", [LTV:CAC],\n    \"Efficiency CAC Card Value\", [Efficiency CAC Card Value],\n    \"Efficiency LTV CAC Card Value\", [Efficiency LTV CAC Card Value],\n    \"Efficiency Magic Number Card Value\", [Efficiency Magic Number Card Value],\n    \"Efficiency CAC Payback Card Value\", [Efficiency CAC Payback Card Value],\n    \"Efficiency S&M Share Card Value\", [Efficiency S&M Share Card Value],\n    \"Efficiency CAC Payback by Quarter\", [Efficiency CAC Payback by Quarter],\n    \"Efficiency New Customers Share of Total\", [Efficiency New Customers Share of Total],\n    \"Efficiency S&M Share of Total\", [Efficiency S&M Share of Total],\n    \"Efficiency New ARR Share of Total\", [Efficiency New ARR Share of Total],\n    \"Efficiency S&M by Quarter\", [Efficiency S&M by Quarter],\n    \"Efficiency New ARR by Quarter\", [Efficiency New ARR by Quarter]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    }
+  ],
+  "skipped": []
+}

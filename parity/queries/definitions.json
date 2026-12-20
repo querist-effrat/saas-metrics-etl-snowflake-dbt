@@ -1,0 +1,54 @@
+{
+  "page": {
+    "id": "7a8b9c0d1e2f40a1b2c3",
+    "slug": "definitions",
+    "displayName": "Definitions",
+    "hidden": false
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "definitions-34b1932589",
+      "kinds": [
+        "default"
+      ],
+      "page": "Definitions",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Definitions Text",
+        "Definitions Range",
+        "Definitions Range Basis"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nROW(\n    \"Definitions Text\", [Definitions Text],\n    \"Definitions Range\", [Definitions Range],\n    \"Definitions Range Basis\", [Definitions Range Basis]\n)"
+    },
+    {
+      "id": "definitions-49463c9563",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Definitions",
+      "visuals": [
+        "definitions_table"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "Metric Definitions[Page]",
+        "Metric Definitions[Metric]",
+        "Metric Definitions[Period]"
+      ],
+      "measures": [
+        "Definitions Text",
+        "Definitions Range",
+        "Definitions Range Basis"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Metric Definitions'[Page],\n    'Metric Definitions'[Metric],\n    'Metric Definitions'[Period],\n    \"Definitions Text\", [Definitions Text],\n    \"Definitions Range\", [Definitions Range],\n    \"Definitions Range Basis\", [Definitions Range Basis]\n)"
+    }
+  ],
+  "skipped": []
+}

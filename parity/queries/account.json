@@ -1,0 +1,236 @@
+{
+  "page": {
+    "id": "c9eb0d1f87a345c6a298",
+    "slug": "account",
+    "displayName": "Account",
+    "hidden": true
+  },
+  "slicers_applied": [
+    "account_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "account-2677ba2b9d",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_products"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "product[Name]"
+      ],
+      "measures": [
+        "Account ARR by Product"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'product'[Name],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Account ARR by Product\", [Account ARR by Product]\n)"
+    },
+    {
+      "id": "account-27c627a89b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_kpi_tenure"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Account Tenure Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H29\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Account Tenure Card Value\", [Account Tenure Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H29\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "account-7269b014e2",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_contracts"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "contract[ContractNumber]",
+        "contract[StartDate]",
+        "contract[EndDate]"
+      ],
+      "measures": [
+        "Account Contract End ARR",
+        "Account Contract Renewal"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'contract'[ContractNumber],\n    'contract'[StartDate],\n    'contract'[EndDate],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Account Contract End ARR\", [Account Contract End ARR],\n    \"Account Contract Renewal\", [Account Contract Renewal]\n)"
+    },
+    {
+      "id": "account-7f84281702",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_kpi_products"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Account Seats"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H27\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Account Seats\", [Account Seats]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H27\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "account-9be376865c",
+      "kinds": [
+        "default"
+      ],
+      "page": "Account",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Account ARR by Deal Type at Quarter End",
+        "Account Contract End ARR",
+        "Account Contract Renewal",
+        "Account Opportunity Amount",
+        "Account ARR",
+        "Account Seats",
+        "Account Renewal Card Value",
+        "Account Tenure Card Value",
+        "Account ARR by Product"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Account ARR by Deal Type at Quarter End\", [Account ARR by Deal Type at Quarter End],\n    \"Account Contract End ARR\", [Account Contract End ARR],\n    \"Account Contract Renewal\", [Account Contract Renewal],\n    \"Account Opportunity Amount\", [Account Opportunity Amount],\n    \"Account ARR\", [Account ARR],\n    \"Account Seats\", [Account Seats],\n    \"Account Renewal Card Value\", [Account Renewal Card Value],\n    \"Account Tenure Card Value\", [Account Tenure Card Value],\n    \"Account ARR by Product\", [Account ARR by Product]\n),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "account-a9c4e5bcb2",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_kpi_arr"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Account ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Customer ARR change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H26\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Account ARR\", [Account ARR]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Customer ARR change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H26\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "account-d3b62c66f5",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_deals"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "opportunity[Name]",
+        "opportunity[Type]",
+        "opportunity[StageName]",
+        "opportunity[CloseDate]"
+      ],
+      "measures": [
+        "Account Opportunity Amount"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Name],\n    'opportunity'[Type],\n    'opportunity'[StageName],\n    'opportunity'[CloseDate],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Account Opportunity Amount\", [Account Opportunity Amount]\n)"
+    },
+    {
+      "id": "account-e181aa26ca",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_kpi_renewal"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Account Renewal Card Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H28\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Account Renewal Card Value\", [Account Renewal Card Value]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H28\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "account-fe86587b26",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Account",
+      "visuals": [
+        "account_arr_history"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]",
+        "arr_layer[Deal Type]"
+      ],
+      "measures": [
+        "Account ARR by Deal Type at Quarter End"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    'arr_layer'[Deal Type],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Account ARR by Deal Type at Quarter End\", [Account ARR by Deal Type at Quarter End]\n)"
+    }
+  ],
+  "skipped": [
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter9c3e5a71d0b84f26a1e7",
+      "coverage": "filter_dropped"
+    }
+  ]
+}

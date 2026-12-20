@@ -1,0 +1,78 @@
+{
+  "page": {
+    "id": "f5d4e3f2a1b0c9384756",
+    "slug": "card-help-trend-change-tooltip",
+    "displayName": "Card help trend change tooltip",
+    "hidden": true
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "card-help-trend-change-tooltip-568841426f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Card help trend change tooltip",
+      "visuals": [
+        "cardhelpchange_bars"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "Card Trend[Year]",
+        "Card Trend[Quarter]"
+      ],
+      "measures": [
+        "Card Trend Change Plot"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Card Trend'[Year],\n    'Card Trend'[Quarter],\n    \"Card Trend Change Plot\", [Card Trend Change Plot]\n)"
+    },
+    {
+      "id": "card-help-trend-change-tooltip-7fff88704c",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Card help trend change tooltip",
+      "visuals": [
+        "cardhelpchange_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Card Trend[Year]",
+        "Card Trend[Quarter]"
+      ],
+      "measures": [
+        "Card Trend Value",
+        "Card Trend Quota",
+        "Card Trend Good Limit",
+        "Card Trend Bad Limit"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Card Trend'[Year],\n    'Card Trend'[Quarter],\n    \"Card Trend Value\", [Card Trend Value],\n    \"Card Trend Quota\", [Card Trend Quota],\n    \"Card Trend Good Limit\", [Card Trend Good Limit],\n    \"Card Trend Bad Limit\", [Card Trend Bad Limit]\n)"
+    },
+    {
+      "id": "card-help-trend-change-tooltip-ca8539a39a",
+      "kinds": [
+        "default"
+      ],
+      "page": "Card help trend change tooltip",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Card Trend Change Plot",
+        "Card Trend Value",
+        "Card Trend Quota",
+        "Card Trend Good Limit",
+        "Card Trend Bad Limit"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nROW(\n    \"Card Trend Change Plot\", [Card Trend Change Plot],\n    \"Card Trend Value\", [Card Trend Value],\n    \"Card Trend Quota\", [Card Trend Quota],\n    \"Card Trend Good Limit\", [Card Trend Good Limit],\n    \"Card Trend Bad Limit\", [Card Trend Bad Limit]\n)"
+    }
+  ],
+  "skipped": []
+}

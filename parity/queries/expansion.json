@@ -1,0 +1,257 @@
+{
+  "page": {
+    "id": "f6b8daec54704293df65",
+    "slug": "expansion",
+    "displayName": "Expansion",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "expansion_assume_winback",
+    "expansion_threshold_switch"
+  ],
+  "queries": [
+    {
+      "id": "expansion-0d454aa86b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_by_size"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Size Band]"
+      ],
+      "measures": [
+        "Expansion ARR by Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Size Band],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion ARR by Source\", [Expansion ARR by Source]\n)"
+    },
+    {
+      "id": "expansion-0e6c3403c6",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_whitespace"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "account[Name]",
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Expansion Whitespace Segment",
+        "Expansion Whitespace Customer ARR",
+        "Expansion Whitespace Seats",
+        "Expansion Whitespace Add-ons Held",
+        "Expansion Whitespace"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Name],\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion Whitespace Segment\", [Expansion Whitespace Segment],\n    \"Expansion Whitespace Customer ARR\", [Expansion Whitespace Customer ARR],\n    \"Expansion Whitespace Seats\", [Expansion Whitespace Seats],\n    \"Expansion Whitespace Add-ons Held\", [Expansion Whitespace Add-ons Held],\n    \"Expansion Whitespace\", [Expansion Whitespace]\n)"
+    },
+    {
+      "id": "expansion-15f94af741",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_quadrant"
+      ],
+      "visual_types": [
+        "scatterChart"
+      ],
+      "group_by": [
+        "account[Name]"
+      ],
+      "measures": [
+        "Expansion Customer Segment",
+        "Expansion Quadrant ARR",
+        "Expansion Quadrant ARR Change"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Name],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion Customer Segment\", [Expansion Customer Segment],\n    \"Expansion Quadrant ARR\", [Expansion Quadrant ARR],\n    \"Expansion Quadrant ARR Change\", [Expansion Quadrant ARR Change]\n)"
+    },
+    {
+      "id": "expansion-1f7fb32e7b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_by_source"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Expansion Source[Source]"
+      ],
+      "measures": [
+        "Expansion ARR by Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Expansion Source'[Source],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion ARR by Source\", [Expansion ARR by Source]\n)"
+    },
+    {
+      "id": "expansion-30733b886d",
+      "kinds": [
+        "default"
+      ],
+      "page": "Expansion",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Expansion ARR by Source",
+        "Expansion Customer Segment",
+        "Expansion Quadrant ARR",
+        "Expansion Quadrant ARR Change",
+        "Expansion Segment Marker",
+        "Expansion Segment Rule",
+        "Expansion Customers in Segment",
+        "Expansion ARR in Segment",
+        "Expansion Whitespace Segment",
+        "Expansion Whitespace Customer ARR",
+        "Expansion Whitespace Seats",
+        "Expansion Whitespace Add-ons Held",
+        "Expansion Whitespace"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Expansion ARR by Source\", [Expansion ARR by Source],\n    \"Expansion Customer Segment\", [Expansion Customer Segment],\n    \"Expansion Quadrant ARR\", [Expansion Quadrant ARR],\n    \"Expansion Quadrant ARR Change\", [Expansion Quadrant ARR Change],\n    \"Expansion Segment Marker\", [Expansion Segment Marker],\n    \"Expansion Segment Rule\", [Expansion Segment Rule],\n    \"Expansion Customers in Segment\", [Expansion Customers in Segment],\n    \"Expansion ARR in Segment\", [Expansion ARR in Segment],\n    \"Expansion Whitespace Segment\", [Expansion Whitespace Segment],\n    \"Expansion Whitespace Customer ARR\", [Expansion Whitespace Customer ARR],\n    \"Expansion Whitespace Seats\", [Expansion Whitespace Seats],\n    \"Expansion Whitespace Add-ons Held\", [Expansion Whitespace Add-ons Held],\n    \"Expansion Whitespace\", [Expansion Whitespace]\n),\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "expansion-4ce98a39dd",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_by_industry"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Industry]"
+      ],
+      "measures": [
+        "Expansion ARR by Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Industry],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion ARR by Source\", [Expansion ARR by Source]\n)"
+    },
+    {
+      "id": "expansion-762c1918b4",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Expansion ARR by Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion ARR by Source\", [Expansion ARR by Source]\n)"
+    },
+    {
+      "id": "expansion-bf94115216",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_segments"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "Expansion Segment[Segment]"
+      ],
+      "measures": [
+        "Expansion Segment Marker",
+        "Expansion Segment Rule",
+        "Expansion Customers in Segment",
+        "Expansion ARR in Segment"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Expansion Segment'[Segment],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion Segment Marker\", [Expansion Segment Marker],\n    \"Expansion Segment Rule\", [Expansion Segment Rule],\n    \"Expansion Customers in Segment\", [Expansion Customers in Segment],\n    \"Expansion ARR in Segment\", [Expansion ARR in Segment]\n)"
+    },
+    {
+      "id": "expansion-d6db73d20e",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Expansion",
+      "visuals": [
+        "expansion_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Expansion ARR by Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"}))",
+        "KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8)))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Expansion Threshold'[Threshold]), 'Expansion Threshold'[Threshold] IN {\"Average\"})),\n    KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8))),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Expansion ARR by Source\", [Expansion ARR by Source]\n)"
+    }
+  ],
+  "skipped": [
+    {
+      "visual": "expansion_by_industry",
+      "visual_type": "clusteredBarChart",
+      "reason": "filter not translated",
+      "detail": "Filterexpindtop01: filter type TopN",
+      "coverage": "filter_dropped"
+    }
+  ]
+}

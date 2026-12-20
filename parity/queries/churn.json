@@ -1,0 +1,254 @@
+{
+  "page": {
+    "id": "e5a7c9db436f4182ce54",
+    "slug": "churn",
+    "displayName": "Churn",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "churn_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "churn-1904a7e941",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_tenure"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "arr_snapshot[Tenure Band PY]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'arr_snapshot'[Tenure Band PY],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-3af04047d5",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_size"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Size Band]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Size Band],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-48471a55c4",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-663269ad07",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_seats"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "arr_snapshot[Seats Band PY]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'arr_snapshot'[Seats Band PY],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-75e7d88af5",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_industry"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Industry]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Industry],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-a16cecc348",
+      "kinds": [
+        "default"
+      ],
+      "page": "Churn",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate",
+        "Churn Lost Add-ons",
+        "Churn Lost Last Contract End",
+        "Churn Lost ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate],\n    \"Churn Lost Add-ons\", [Churn Lost Add-ons],\n    \"Churn Lost Last Contract End\", [Churn Lost Last Contract End],\n    \"Churn Lost ARR\", [Churn Lost ARR]\n),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "churn-af0010d33f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_addons"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "arr_snapshot[Add-ons Held PY]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'arr_snapshot'[Add-ons Held PY],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-c3f95fb5c3",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_by_start_year"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[First Contract Year]"
+      ],
+      "measures": [
+        "Churn Opening Customers",
+        "Churn Customers Lost",
+        "Churn ARR Churn Rate",
+        "Churn Customer Churn Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[First Contract Year],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Opening Customers\", [Churn Opening Customers],\n    \"Churn Customers Lost\", [Churn Customers Lost],\n    \"Churn ARR Churn Rate\", [Churn ARR Churn Rate],\n    \"Churn Customer Churn Rate\", [Churn Customer Churn Rate]\n)"
+    },
+    {
+      "id": "churn-d236c300f0",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Churn",
+      "visuals": [
+        "churn_lost_customers"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "account[Name]",
+        "account[Region__c]",
+        "account[Size Band]"
+      ],
+      "measures": [
+        "Churn Lost Add-ons",
+        "Churn Lost Last Contract End",
+        "Churn Lost ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Name],\n    'account'[Region__c],\n    'account'[Size Band],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Lost Add-ons\", [Churn Lost Add-ons],\n    \"Churn Lost Last Contract End\", [Churn Lost Last Contract End],\n    \"Churn Lost ARR\", [Churn Lost ARR]\n)"
+    }
+  ],
+  "skipped": [
+    {
+      "visual": "churn_by_industry",
+      "visual_type": "clusteredBarChart",
+      "reason": "filter not translated",
+      "detail": "ChurnIndustryTop12: filter on Measure",
+      "coverage": "filter_dropped"
+    }
+  ]
+}

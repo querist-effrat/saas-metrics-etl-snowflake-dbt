@@ -1,0 +1,258 @@
+{
+  "page": {
+    "id": "1b2c3d4e5f6071829304",
+    "slug": "renewals",
+    "displayName": "Renewals",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "renewals_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "renewals-114f06ac70",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_outcomes"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]",
+        "contract[Renewal Outcome]"
+      ],
+      "measures": [
+        "Churn Contracts Ending"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8)))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    'contract'[Renewal Outcome],\n    KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8))),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Contracts Ending\", [Churn Contracts Ending]\n)"
+    },
+    {
+      "id": "renewals-4981f59905",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_rate_tenure"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Renewals Factor[Group]"
+      ],
+      "measures": [
+        "Renewals Group Contracts Ending",
+        "Renewals Group Renewals Won",
+        "Renewals Group Sort Key",
+        "Renewals Rate by Group"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Tenure\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Renewals Factor'[Group],\n    KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Tenure\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Renewals Group Contracts Ending\", [Renewals Group Contracts Ending],\n    \"Renewals Group Renewals Won\", [Renewals Group Renewals Won],\n    \"Renewals Group Sort Key\", [Renewals Group Sort Key],\n    \"Renewals Rate by Group\", [Renewals Rate by Group]\n)"
+    },
+    {
+      "id": "renewals-91100f3ed9",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_rate_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Renewals Factor[Group]"
+      ],
+      "measures": [
+        "Renewals Group Contracts Ending",
+        "Renewals Group Renewals Won",
+        "Renewals Group Sort Key",
+        "Renewals Rate by Group"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Renewals Factor'[Group],\n    KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Renewals Group Contracts Ending\", [Renewals Group Contracts Ending],\n    \"Renewals Group Renewals Won\", [Renewals Group Renewals Won],\n    \"Renewals Group Sort Key\", [Renewals Group Sort Key],\n    \"Renewals Rate by Group\", [Renewals Rate by Group]\n)"
+    },
+    {
+      "id": "renewals-914b6b8dd0",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Renewals Trend Rate",
+        "Renewals Trend On-time Rate",
+        "Renewals ARR Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8)))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8))),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Renewals Trend Rate\", [Renewals Trend Rate],\n    \"Renewals Trend On-time Rate\", [Renewals Trend On-time Rate],\n    \"Renewals ARR Rate\", [Renewals ARR Rate]\n)"
+    },
+    {
+      "id": "renewals-9313c21f2b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_open"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "account[Name]",
+        "account[Region__c]",
+        "contract[ContractNumber]",
+        "contract[EndDate]"
+      ],
+      "measures": [
+        "Retention Renewals Due State",
+        "Retention Renewals Due Ends In",
+        "Retention Renewals Due Renewal Close Date",
+        "Retention Renewals Due ARR",
+        "Retention Renewals Due Urgency"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Name],\n    'account'[Region__c],\n    'contract'[ContractNumber],\n    'contract'[EndDate],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Retention Renewals Due State\", [Retention Renewals Due State],\n    \"Retention Renewals Due Ends In\", [Retention Renewals Due Ends In],\n    \"Retention Renewals Due Renewal Close Date\", [Retention Renewals Due Renewal Close Date],\n    \"Retention Renewals Due ARR\", [Retention Renewals Due ARR],\n    \"Retention Renewals Due Urgency\", [Retention Renewals Due Urgency]\n)"
+    },
+    {
+      "id": "renewals-a733b5b8c5",
+      "kinds": [
+        "default"
+      ],
+      "page": "Renewals",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Retention Renewals Due State",
+        "Retention Renewals Due Ends In",
+        "Retention Renewals Due Renewal Close Date",
+        "Retention Renewals Due ARR",
+        "Retention Renewals Due Urgency",
+        "Churn Contracts Ending",
+        "Renewals Group Contracts Ending",
+        "Renewals Group Renewals Won",
+        "Renewals Group Sort Key",
+        "Renewals Rate by Group",
+        "Churn Renewals Won",
+        "Renewals Trend Rate",
+        "Renewals Trend On-time Rate",
+        "Renewals ARR Rate"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Retention Renewals Due State\", [Retention Renewals Due State],\n    \"Retention Renewals Due Ends In\", [Retention Renewals Due Ends In],\n    \"Retention Renewals Due Renewal Close Date\", [Retention Renewals Due Renewal Close Date],\n    \"Retention Renewals Due ARR\", [Retention Renewals Due ARR],\n    \"Retention Renewals Due Urgency\", [Retention Renewals Due Urgency],\n    \"Churn Contracts Ending\", [Churn Contracts Ending],\n    \"Renewals Group Contracts Ending\", [Renewals Group Contracts Ending],\n    \"Renewals Group Renewals Won\", [Renewals Group Renewals Won],\n    \"Renewals Group Sort Key\", [Renewals Group Sort Key],\n    \"Renewals Rate by Group\", [Renewals Rate by Group],\n    \"Churn Renewals Won\", [Churn Renewals Won],\n    \"Renewals Trend Rate\", [Renewals Trend Rate],\n    \"Renewals Trend On-time Rate\", [Renewals Trend On-time Rate],\n    \"Renewals ARR Rate\", [Renewals ARR Rate]\n),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "renewals-bfd10fda1f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_timing"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "contract[Renewal Timing Bin]"
+      ],
+      "measures": [
+        "Churn Renewals Won"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'contract'[Renewal Timing Bin],\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Churn Renewals Won\", [Churn Renewals Won]\n)"
+    },
+    {
+      "id": "renewals-d40adb17e8",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_rate_size"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Renewals Factor[Group]"
+      ],
+      "measures": [
+        "Renewals Group Contracts Ending",
+        "Renewals Group Renewals Won",
+        "Renewals Group Sort Key",
+        "Renewals Rate by Group"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Renewals Factor'[Group],\n    KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Renewals Group Contracts Ending\", [Renewals Group Contracts Ending],\n    \"Renewals Group Renewals Won\", [Renewals Group Renewals Won],\n    \"Renewals Group Sort Key\", [Renewals Group Sort Key],\n    \"Renewals Rate by Group\", [Renewals Rate by Group]\n)"
+    },
+    {
+      "id": "renewals-fcd6067b67",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Renewals",
+      "visuals": [
+        "renewals_rate_industry"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Renewals Factor[Group]"
+      ],
+      "measures": [
+        "Renewals Group Contracts Ending",
+        "Renewals Group Renewals Won",
+        "Renewals Group Sort Key",
+        "Renewals Rate by Group"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Industry\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Renewals Factor'[Group],\n    KEEPFILTERS(FILTER(ALL('Renewals Factor'[Factor]), 'Renewals Factor'[Factor] IN {\"Industry\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Renewals Group Contracts Ending\", [Renewals Group Contracts Ending],\n    \"Renewals Group Renewals Won\", [Renewals Group Renewals Won],\n    \"Renewals Group Sort Key\", [Renewals Group Sort Key],\n    \"Renewals Rate by Group\", [Renewals Rate by Group]\n)"
+    }
+  ],
+  "skipped": []
+}
