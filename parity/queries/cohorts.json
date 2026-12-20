@@ -1,0 +1,84 @@
+{
+  "page": {
+    "id": "d4f6b8ca325e4071bd43",
+    "slug": "cohorts",
+    "displayName": "Cohorts",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "cohorts_assume_winback",
+    "cohorts_metric_switch"
+  ],
+  "queries": [
+    {
+      "id": "cohorts-1de2b9319d",
+      "kinds": [
+        "default"
+      ],
+      "page": "Cohorts",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Cohorts Line Value",
+        "Cohorts Heatmap Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Cohorts Line Value\", [Cohorts Line Value],\n    \"Cohorts Heatmap Value\", [Cohorts Heatmap Value]\n),\n    KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "cohorts-35e020cab1",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Cohorts",
+      "visuals": [
+        "cohorts_heatmap"
+      ],
+      "visual_types": [
+        "pivotTable"
+      ],
+      "group_by": [
+        "Cohorts Heatmap Column[Column]",
+        "account[First Contract Year]"
+      ],
+      "measures": [
+        "Cohorts Heatmap Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Cohorts Heatmap Column'[Column],\n    'account'[First Contract Year],\n    KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Cohorts Heatmap Value\", [Cohorts Heatmap Value]\n)"
+    },
+    {
+      "id": "cohorts-5811f7599e",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Cohorts",
+      "visuals": [
+        "cohorts_arr_by_year"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Cohorts Age[Months]",
+        "account[First Contract Year]"
+      ],
+      "measures": [
+        "Cohorts Line Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Cohorts Age'[Months],\n    'account'[First Contract Year],\n    KEEPFILTERS(FILTER(ALL('Cohorts Metric'[Metric]), 'Cohorts Metric'[Metric] IN {\"Net dollar retention\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Cohorts Line Value\", [Cohorts Line Value]\n)"
+    }
+  ],
+  "skipped": []
+}

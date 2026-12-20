@@ -1,0 +1,58 @@
+{
+  "page": {
+    "id": "f0c1a2b3d4e5f6071829",
+    "slug": "card-band-tooltip",
+    "displayName": "Card band tooltip",
+    "hidden": true
+  },
+  "slicers_applied": [
+    "cardband_assume_inflation",
+    "cardband_assume_lag",
+    "cardband_assume_margin",
+    "cardband_assume_real",
+    "cardband_assume_winback",
+    "cardband_assume_window"
+  ],
+  "queries": [
+    {
+      "id": "card-band-tooltip-cc3d3d69b7",
+      "kinds": [
+        "visual",
+        "default"
+      ],
+      "page": "Card band tooltip",
+      "visuals": [
+        "cardband_bullet"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [],
+      "measures": [
+        "Card Band Title",
+        "Card Band Value Label",
+        "Card Band State",
+        "Card Band Color",
+        "Card Band Value Pos",
+        "Card Band Low Pos",
+        "Card Band High Pos",
+        "Card Band Low Label",
+        "Card Band High Label",
+        "Card Band Ref Pos",
+        "Card Band Ref Label",
+        "Card Band Better",
+        "Card Band Source"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3))",
+        "KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12))",
+        "KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03))",
+        "KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Card Band Title\", [Card Band Title],\n    \"Card Band Value Label\", [Card Band Value Label],\n    \"Card Band State\", [Card Band State],\n    \"Card Band Color\", [Card Band Color],\n    \"Card Band Value Pos\", [Card Band Value Pos],\n    \"Card Band Low Pos\", [Card Band Low Pos],\n    \"Card Band High Pos\", [Card Band High Pos],\n    \"Card Band Low Label\", [Card Band Low Label],\n    \"Card Band High Label\", [Card Band High Label],\n    \"Card Band Ref Pos\", [Card Band Ref Pos],\n    \"Card Band Ref Label\", [Card Band Ref Label],\n    \"Card Band Better\", [Card Band Better],\n    \"Card Band Source\", [Card Band Source]\n),\n    KEEPFILTERS(FILTER(ALL('CAC Lag Months'[CAC Lag Months]), 'CAC Lag Months'[CAC Lag Months] = 3)),\n    KEEPFILTERS(FILTER(ALL('CAC Window Months'[CAC Window Months]), 'CAC Window Months'[CAC Window Months] = 12)),\n    KEEPFILTERS(FILTER(ALL('Gross Margin'[Gross Margin]), 'Gross Margin'[Gross Margin] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Inflation Rate'[Inflation Rate]), 'Inflation Rate'[Inflation Rate] = 0.03)),\n    KEEPFILTERS(FILTER(ALL('Real Interest Rate'[Real Interest Rate]), 'Real Interest Rate'[Real Interest Rate] = 0.07)),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,305 @@
+{
+  "page": {
+    "id": "a3f19c6d2b8e47f0c5d1",
+    "slug": "funnel",
+    "displayName": "Funnel",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "funnel_basis_switch"
+  ],
+  "queries": [
+    {
+      "id": "funnel-069a5dd93f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_by_deal_type"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "opportunity[Type]"
+      ],
+      "measures": [
+        "Funnel # Deals"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Type],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"Funnel # Deals\", [Funnel # Deals]\n)"
+    },
+    {
+      "id": "funnel-148665c313",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_kpi_deals"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "# Closed Deals In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H15\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"# Closed Deals In Context\", [# Closed Deals In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H15\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))\n)"
+    },
+    {
+      "id": "funnel-29dfea26d5",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Funnel # Deals"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"Funnel # Deals\", [Funnel # Deals]\n)"
+    },
+    {
+      "id": "funnel-38815d9898",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_days"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "opportunity_stage[Stage]",
+        "opportunity_stage[Outcome]"
+      ],
+      "measures": [
+        "Avg Days at Stage"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity_stage'[Stage],\n    'opportunity_stage'[Outcome],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"Avg Days at Stage\", [Avg Days at Stage]\n)"
+    },
+    {
+      "id": "funnel-487e627209",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_kpi_loss_days"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Avg Days at Stage Lost"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H16\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Avg Days at Stage Lost\", [Avg Days at Stage Lost]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H16\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))\n)"
+    },
+    {
+      "id": "funnel-568f03df19",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_conversion"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [
+        "opportunity_stage[Stage]",
+        "opportunity_stage[Stage Order]",
+        "opportunity_stage[Outcome]",
+        "opportunity_stage[Outcome Order]"
+      ],
+      "measures": [
+        "# Stage Deals"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity_stage'[Stage],\n    'opportunity_stage'[Stage Order],\n    'opportunity_stage'[Outcome],\n    'opportunity_stage'[Outcome Order],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"# Stage Deals\", [# Stage Deals]\n)"
+    },
+    {
+      "id": "funnel-65f8cd2d4b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_by_size"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "opportunity[Deal Size]"
+      ],
+      "measures": [
+        "Funnel # Deals"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Deal Size],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"Funnel # Deals\", [Funnel # Deals]\n)"
+    },
+    {
+      "id": "funnel-7ad9472da0",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_by_quarter"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "opportunity[Close Year]",
+        "opportunity[Close Quarter Number]"
+      ],
+      "measures": [
+        "# Closed Deals Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Close Year],\n    'opportunity'[Close Quarter Number],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"# Closed Deals Last 8 Quarters\", [# Closed Deals Last 8 Quarters]\n)"
+    },
+    {
+      "id": "funnel-80882f4729",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_kpi_lost_early"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Lost Before Proposal %"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H17\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Lost Before Proposal %\", [Lost Before Proposal %]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H17\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))\n)"
+    },
+    {
+      "id": "funnel-8be5e01f92",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_stage_count"
+      ],
+      "visual_types": [
+        "barChart"
+      ],
+      "group_by": [
+        "opportunity_stage[Stage]",
+        "opportunity_stage[Outcome]"
+      ],
+      "measures": [
+        "# Stage Deals"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity_stage'[Stage],\n    'opportunity_stage'[Outcome],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"})),\n    \"# Stage Deals\", [# Stage Deals]\n)"
+    },
+    {
+      "id": "funnel-ab2fcd4dbd",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Funnel",
+      "visuals": [
+        "funnel_kpi_weakest"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Weakest Step Conversion"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H18\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Weakest Step Conversion\", [Weakest Step Conversion]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H18\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))\n)"
+    },
+    {
+      "id": "funnel-d40af8da0e",
+      "kinds": [
+        "default"
+      ],
+      "page": "Funnel",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Funnel # Deals",
+        "# Closed Deals Last 8 Quarters",
+        "# Stage Deals",
+        "Avg Days at Stage",
+        "# Closed Deals In Context",
+        "Avg Days at Stage Lost",
+        "Lost Before Proposal %",
+        "Weakest Step Conversion"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"}))",
+        "KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Funnel # Deals\", [Funnel # Deals],\n    \"# Closed Deals Last 8 Quarters\", [# Closed Deals Last 8 Quarters],\n    \"# Stage Deals\", [# Stage Deals],\n    \"Avg Days at Stage\", [Avg Days at Stage],\n    \"# Closed Deals In Context\", [# Closed Deals In Context],\n    \"Avg Days at Stage Lost\", [Avg Days at Stage Lost],\n    \"Lost Before Proposal %\", [Lost Before Proposal %],\n    \"Weakest Step Conversion\", [Weakest Step Conversion]\n),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Funnel\"})),\n    KEEPFILTERS(FILTER(ALL('Funnel Date Basis'[Basis]), 'Funnel Date Basis'[Basis] IN {\"Close date\"}))\n)"
+    }
+  ],
+  "skipped": []
+}

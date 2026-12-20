@@ -1,0 +1,19 @@
+{
+  "page": {
+    "id": "8b9c0d1e2f3a41b2c3d4",
+    "slug": "glossary",
+    "displayName": "Glossary",
+    "hidden": false
+  },
+  "slicers_applied": [],
+  "queries": [],
+  "skipped": [
+    {
+      "visual": "glossary_table",
+      "visual_type": "tableEx",
+      "reason": "no measure bound",
+      "detail": "",
+      "coverage": "none"
+    }
+  ]
+}

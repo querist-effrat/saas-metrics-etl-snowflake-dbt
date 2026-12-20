@@ -1,0 +1,55 @@
+{
+  "page": {
+    "id": "f3b2c1d0e9f8a7162534",
+    "slug": "card-help-trend-tooltip",
+    "displayName": "Card help trend tooltip",
+    "hidden": true
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "card-help-trend-tooltip-7fff88704c",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Card help trend tooltip",
+      "visuals": [
+        "cardhelptrend_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Card Trend[Year]",
+        "Card Trend[Quarter]"
+      ],
+      "measures": [
+        "Card Trend Value",
+        "Card Trend Quota",
+        "Card Trend Good Limit",
+        "Card Trend Bad Limit"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Card Trend'[Year],\n    'Card Trend'[Quarter],\n    \"Card Trend Value\", [Card Trend Value],\n    \"Card Trend Quota\", [Card Trend Quota],\n    \"Card Trend Good Limit\", [Card Trend Good Limit],\n    \"Card Trend Bad Limit\", [Card Trend Bad Limit]\n)"
+    },
+    {
+      "id": "card-help-trend-tooltip-b1bd8c9dcb",
+      "kinds": [
+        "default"
+      ],
+      "page": "Card help trend tooltip",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Card Trend Value",
+        "Card Trend Quota",
+        "Card Trend Good Limit",
+        "Card Trend Bad Limit"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nROW(\n    \"Card Trend Value\", [Card Trend Value],\n    \"Card Trend Quota\", [Card Trend Quota],\n    \"Card Trend Good Limit\", [Card Trend Good Limit],\n    \"Card Trend Bad Limit\", [Card Trend Bad Limit]\n)"
+    }
+  ],
+  "skipped": []
+}

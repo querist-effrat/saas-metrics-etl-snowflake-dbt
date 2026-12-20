@@ -1,0 +1,275 @@
+{
+  "page": {
+    "id": "c4e81b7d29a64f05b3e2",
+    "slug": "win-loss",
+    "displayName": "Win/loss",
+    "hidden": false
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "win-loss-1fc7b9a2f3",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_lost_deals"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "opportunity[Name]",
+        "account[Name]",
+        "opportunity[Type]",
+        "account[Region__c]",
+        "opportunity[CloseDate]"
+      ],
+      "measures": [
+        "Lost Deal Cycle Days In Context",
+        "Lost Amount In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Name],\n    'account'[Name],\n    'opportunity'[Type],\n    'account'[Region__c],\n    'opportunity'[CloseDate],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"})),\n    \"Lost Deal Cycle Days In Context\", [Lost Deal Cycle Days In Context],\n    \"Lost Amount In Context\", [Lost Amount In Context]\n)"
+    },
+    {
+      "id": "win-loss-27bf0dbe99",
+      "kinds": [
+        "default"
+      ],
+      "page": "Win/loss",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "New Business Win Rate Last 8 Quarters",
+        "Win Rate All Types Last 8 Quarters",
+        "Win Rate In Context",
+        "Cohort Matrix Value",
+        "Avg Won Deal In Context",
+        "Avg Won Cycle Days In Context",
+        "New Business Win Rate In Context",
+        "# Won Deals In Context",
+        "Lost Deal Cycle Days In Context",
+        "Lost Amount In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"New Business Win Rate Last 8 Quarters\", [New Business Win Rate Last 8 Quarters],\n    \"Win Rate All Types Last 8 Quarters\", [Win Rate All Types Last 8 Quarters],\n    \"Win Rate In Context\", [Win Rate In Context],\n    \"Cohort Matrix Value\", [Cohort Matrix Value],\n    \"Avg Won Deal In Context\", [Avg Won Deal In Context],\n    \"Avg Won Cycle Days In Context\", [Avg Won Cycle Days In Context],\n    \"New Business Win Rate In Context\", [New Business Win Rate In Context],\n    \"# Won Deals In Context\", [# Won Deals In Context],\n    \"Lost Deal Cycle Days In Context\", [Lost Deal Cycle Days In Context],\n    \"Lost Amount In Context\", [Lost Amount In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    },
+    {
+      "id": "win-loss-2f901b5e74",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_cohort"
+      ],
+      "visual_types": [
+        "pivotTable"
+      ],
+      "group_by": [
+        "Months Since Created[Column]",
+        "opportunity[Created Quarter]"
+      ],
+      "measures": [
+        "Cohort Matrix Value"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Months Since Created'[Column],\n    'opportunity'[Created Quarter],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"})),\n    \"Cohort Matrix Value\", [Cohort Matrix Value]\n)"
+    },
+    {
+      "id": "win-loss-424b3d1764",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_by_type"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "opportunity[Type]"
+      ],
+      "measures": [
+        "Win Rate In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Type],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"})),\n    \"Win Rate In Context\", [Win Rate In Context]\n)"
+    },
+    {
+      "id": "win-loss-540829a279",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_kpi_avg_won"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Avg Won Deal In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Average deal size change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H21\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Avg Won Deal In Context\", [Avg Won Deal In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Average deal size change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H21\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    },
+    {
+      "id": "win-loss-68ad744d3b",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_by_quarter"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "opportunity[Close Year]",
+        "opportunity[Close Quarter Number]"
+      ],
+      "measures": [
+        "New Business Win Rate Last 8 Quarters",
+        "Win Rate All Types Last 8 Quarters"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Close Year],\n    'opportunity'[Close Quarter Number],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"})),\n    \"New Business Win Rate Last 8 Quarters\", [New Business Win Rate Last 8 Quarters],\n    \"Win Rate All Types Last 8 Quarters\", [Win Rate All Types Last 8 Quarters]\n)"
+    },
+    {
+      "id": "win-loss-6e003aabfb",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Win Rate In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"})),\n    \"Win Rate In Context\", [Win Rate In Context]\n)"
+    },
+    {
+      "id": "win-loss-821a012be4",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_kpi_win_rate"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Win Rate In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H24\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Win Rate In Context\", [Win Rate In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H24\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    },
+    {
+      "id": "win-loss-884e65e2f9",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_kpi_cycle"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Avg Won Cycle Days In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Sales cycle change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H22\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Avg Won Cycle Days In Context\", [Avg Won Cycle Days In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Sales cycle change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H22\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    },
+    {
+      "id": "win-loss-abbcad580f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_kpi_won"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "# Won Deals In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Won deals change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H25\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"# Won Deals In Context\", [# Won Deals In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Won deals change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H25\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    },
+    {
+      "id": "win-loss-e5a01a81ce",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Win/loss",
+      "visuals": [
+        "winloss_kpi_nb_win_rate"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "New Business Win Rate In Context"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"New business win rate change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H23\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"New Business Win Rate In Context\", [New Business Win Rate In Context]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"New business win rate change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H23\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Win/loss\"}))\n)"
+    }
+  ],
+  "skipped": []
+}

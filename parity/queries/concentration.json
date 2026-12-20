@@ -1,0 +1,140 @@
+{
+  "page": {
+    "id": "b8dafc0e769244b5f187",
+    "slug": "concentration",
+    "displayName": "Concentration",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "pareto_assume_winback",
+    "pareto_cutoff",
+    "pareto_dimension_switch",
+    "pareto_metric_switch",
+    "pareto_profile_switch"
+  ],
+  "queries": [
+    {
+      "id": "concentration-4765161d85",
+      "kinds": [
+        "default"
+      ],
+      "page": "Concentration",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Pareto Value",
+        "Pareto Cumulative %",
+        "Pareto Bar Color",
+        "Pareto Cut-off Line",
+        "Pareto Profile Customers",
+        "Pareto Profile Sort Key",
+        "Pareto Profile Share",
+        "Pareto Rank",
+        "Pareto Cumulative",
+        "Pareto % of Total"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Pareto Value\", [Pareto Value],\n    \"Pareto Cumulative %\", [Pareto Cumulative %],\n    \"Pareto Bar Color\", [Pareto Bar Color],\n    \"Pareto Cut-off Line\", [Pareto Cut-off Line],\n    \"Pareto Profile Customers\", [Pareto Profile Customers],\n    \"Pareto Profile Sort Key\", [Pareto Profile Sort Key],\n    \"Pareto Profile Share\", [Pareto Profile Share],\n    \"Pareto Rank\", [Pareto Rank],\n    \"Pareto Cumulative\", [Pareto Cumulative],\n    \"Pareto % of Total\", [Pareto % of Total]\n),\n    KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "concentration-91ef18e824",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Concentration",
+      "visuals": [
+        "pareto_chart"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [
+        "Pareto Item[Item]"
+      ],
+      "measures": [
+        "Pareto Value",
+        "Pareto Cumulative %",
+        "Pareto Bar Color",
+        "Pareto Cut-off Line"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Pareto Item'[Item],\n    KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Pareto Value\", [Pareto Value],\n    \"Pareto Cumulative %\", [Pareto Cumulative %],\n    \"Pareto Bar Color\", [Pareto Bar Color],\n    \"Pareto Cut-off Line\", [Pareto Cut-off Line]\n)"
+    },
+    {
+      "id": "concentration-ddfef061ed",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Concentration",
+      "visuals": [
+        "pareto_profile"
+      ],
+      "visual_types": [
+        "hundredPercentStackedBarChart"
+      ],
+      "group_by": [
+        "Pareto Profile[Group]",
+        "Pareto Group[Group]"
+      ],
+      "measures": [
+        "Pareto Profile Customers",
+        "Pareto Profile Sort Key",
+        "Pareto Profile Share"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Pareto Profile'[Group],\n    'Pareto Group'[Group],\n    KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Pareto Profile Customers\", [Pareto Profile Customers],\n    \"Pareto Profile Sort Key\", [Pareto Profile Sort Key],\n    \"Pareto Profile Share\", [Pareto Profile Share]\n)"
+    },
+    {
+      "id": "concentration-e5f6ee35cd",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Concentration",
+      "visuals": [
+        "pareto_table"
+      ],
+      "visual_types": [
+        "pivotTable"
+      ],
+      "group_by": [
+        "Pareto Group[Group]",
+        "Pareto Item[Item]"
+      ],
+      "measures": [
+        "Pareto Rank",
+        "Pareto Value",
+        "Pareto Cumulative",
+        "Pareto % of Total",
+        "Pareto Cumulative %"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"}))",
+        "KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Pareto Group'[Group],\n    'Pareto Item'[Item],\n    KEEPFILTERS(FILTER(ALL('Pareto Cut-off'[Pareto Cut-off]), 'Pareto Cut-off'[Pareto Cut-off] = 0.8)),\n    KEEPFILTERS(FILTER(ALL('Pareto Dimension'[Dimension]), 'Pareto Dimension'[Dimension] IN {\"Customer\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Metric'[Metric]), 'Pareto Metric'[Metric] IN {\"ARR\"})),\n    KEEPFILTERS(FILTER(ALL('Pareto Profile'[Factor]), 'Pareto Profile'[Factor] IN {\"Region\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Pareto Rank\", [Pareto Rank],\n    \"Pareto Value\", [Pareto Value],\n    \"Pareto Cumulative\", [Pareto Cumulative],\n    \"Pareto % of Total\", [Pareto % of Total],\n    \"Pareto Cumulative %\", [Pareto Cumulative %]\n)"
+    }
+  ],
+  "skipped": []
+}

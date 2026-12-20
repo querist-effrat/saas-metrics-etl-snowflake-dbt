@@ -1,0 +1,172 @@
+{
+  "page": {
+    "id": "3d4e5f60718293a4b5c6",
+    "slug": "monetization",
+    "displayName": "Monetization",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "monet_segment_switch",
+    "monetization_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "monetization-68f816b3bb",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Monetization",
+      "visuals": [
+        "monet_arpa_by_segment"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "Monetization Segment[Group]"
+      ],
+      "measures": [
+        "Monetization Segment Customers",
+        "Monetization Segment Sort Key",
+        "Monetization ARPA by Segment"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Monetization Segment'[Group],\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Monetization Segment Customers\", [Monetization Segment Customers],\n    \"Monetization Segment Sort Key\", [Monetization Segment Sort Key],\n    \"Monetization ARPA by Segment\", [Monetization ARPA by Segment]\n)"
+    },
+    {
+      "id": "monetization-7ef4be8d34",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Monetization",
+      "visuals": [
+        "monet_attach_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Monetization TI Attach",
+        "Monetization CR Attach"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8)))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8))),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Monetization TI Attach\", [Monetization TI Attach],\n    \"Monetization CR Attach\", [Monetization CR Attach]\n)"
+    },
+    {
+      "id": "monetization-7fff6d72a2",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Monetization",
+      "visuals": [
+        "monet_product_mix"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "product[Name]"
+      ],
+      "measures": [
+        "Monetization Product Share"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'product'[Name],\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Monetization Product Share\", [Monetization Product Share]\n)"
+    },
+    {
+      "id": "monetization-9fcb695325",
+      "kinds": [
+        "default"
+      ],
+      "page": "Monetization",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Monetization Segment Customers",
+        "Monetization Segment Sort Key",
+        "Monetization ARPA by Segment",
+        "Monetization ARPA",
+        "Monetization New ACV",
+        "Monetization TI Attach",
+        "Monetization CR Attach",
+        "Monetization Product Share",
+        "Customers",
+        "Monetization ARPU"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Monetization Segment Customers\", [Monetization Segment Customers],\n    \"Monetization Segment Sort Key\", [Monetization Segment Sort Key],\n    \"Monetization ARPA by Segment\", [Monetization ARPA by Segment],\n    \"Monetization ARPA\", [Monetization ARPA],\n    \"Monetization New ACV\", [Monetization New ACV],\n    \"Monetization TI Attach\", [Monetization TI Attach],\n    \"Monetization CR Attach\", [Monetization CR Attach],\n    \"Monetization Product Share\", [Monetization Product Share],\n    \"Customers\", [Customers],\n    \"Monetization ARPU\", [Monetization ARPU]\n),\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "monetization-a85bdc2d4e",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Monetization",
+      "visuals": [
+        "monet_seats"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "arr_snapshot[Seats Band]"
+      ],
+      "measures": [
+        "Monetization ARPA",
+        "Customers",
+        "Monetization ARPU"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'arr_snapshot'[Seats Band],\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Monetization ARPA\", [Monetization ARPA],\n    \"Customers\", [Customers],\n    \"Monetization ARPU\", [Monetization ARPU]\n)"
+    },
+    {
+      "id": "monetization-fb1e623dc7",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Monetization",
+      "visuals": [
+        "monet_arpa_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Quarter]"
+      ],
+      "measures": [
+        "Monetization ARPA",
+        "Monetization New ACV"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"}))",
+        "KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8)))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Monetization Segment'[Factor]), 'Monetization Segment'[Factor] IN {\"Size\"})),\n    KEEPFILTERS(FILTER(ALL('Month'[Quarters Before As-of]), ('Month'[Quarters Before As-of] >= 1 && 'Month'[Quarters Before As-of] <= 8))),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"Monetization ARPA\", [Monetization ARPA],\n    \"Monetization New ACV\", [Monetization New ACV]\n)"
+    }
+  ],
+  "skipped": []
+}

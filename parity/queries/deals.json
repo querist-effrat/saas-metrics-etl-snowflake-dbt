@@ -1,0 +1,129 @@
+{
+  "page": {
+    "id": "d2c7a9e14f6b4830b1a5",
+    "slug": "deals",
+    "displayName": "Deals",
+    "hidden": true
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "deals-955c356071",
+      "kinds": [
+        "default"
+      ],
+      "page": "Deals",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Days In Current Stage",
+        "Deal Status",
+        "Drill Amount"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nROW(\n    \"Days In Current Stage\", [Days In Current Stage],\n    \"Deal Status\", [Deal Status],\n    \"Drill Amount\", [Drill Amount]\n)"
+    },
+    {
+      "id": "deals-d82193eab3",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Deals",
+      "visuals": [
+        "deals_table"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "opportunity[Name]",
+        "account[Name]",
+        "account[Region__c]",
+        "opportunity[Type]",
+        "opportunity[StageName]",
+        "opportunity[Created On]",
+        "opportunity[CloseDate]"
+      ],
+      "measures": [
+        "Days In Current Stage",
+        "Deal Status",
+        "Drill Amount"
+      ],
+      "filters": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Name],\n    'account'[Name],\n    'account'[Region__c],\n    'opportunity'[Type],\n    'opportunity'[StageName],\n    'opportunity'[Created On],\n    'opportunity'[CloseDate],\n    \"Days In Current Stage\", [Days In Current Stage],\n    \"Deal Status\", [Deal Status],\n    \"Drill Amount\", [Drill Amount]\n)"
+    }
+  ],
+  "skipped": [
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter858e05bf508247d6b68c",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter7c4f2cb2723a4f638e37",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter1ef50a21add245d1b34f",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filterc159e09b187f4c24bbf5",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter291236f2345b4fed88a7",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter68eb348c517c4066b8c2",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filterb431801f7c954610ac67",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter0dd492ee56d24a6da775",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filterd363312f8fd64c139a46",
+      "coverage": "filter_dropped"
+    },
+    {
+      "visual": "(page filters)",
+      "visual_type": "",
+      "reason": "filter without values",
+      "detail": "Filter942bfab43b944cc8bac8",
+      "coverage": "filter_dropped"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "page": {
+    "id": "c3e5a7b9214d4f60ac32",
+    "slug": "arr",
+    "displayName": "ARR",
+    "hidden": false
+  },
+  "slicers_applied": [
+    "arrmov_accounts_tiles",
+    "arrmov_assume_winback"
+  ],
+  "queries": [
+    {
+      "id": "arr-12a11bbedb",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_bridge"
+      ],
+      "visual_types": [
+        "lineStackedColumnComboChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Month Name]",
+        "arr_snapshot[Monthly Movement]"
+      ],
+      "measures": [
+        "ARR Movements Amount",
+        "ARR Movements Bridge Net New Line"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))",
+        "KEEPFILTERS(FILTER(ALL('arr_snapshot'[Monthly Movement]), NOT(ISBLANK('arr_snapshot'[Monthly Movement]))))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Month Name],\n    'arr_snapshot'[Monthly Movement],\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    KEEPFILTERS(FILTER(ALL('arr_snapshot'[Monthly Movement]), NOT(ISBLANK('arr_snapshot'[Monthly Movement])))),\n    \"ARR Movements Amount\", [ARR Movements Amount],\n    \"ARR Movements Bridge Net New Line\", [ARR Movements Bridge Net New Line]\n)"
+    },
+    {
+      "id": "arr-2b377fa42d",
+      "kinds": [
+        "default"
+      ],
+      "page": "ARR",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "ARR Movements ARR Before",
+        "ARR Movements Amount",
+        "ARR Movements ARR After",
+        "ARR Movements Change Size",
+        "ARR Movements Closing ARR",
+        "ARR Movements Bridge Net New Line",
+        "ARR Movements Customers",
+        "ARR Movements Churned",
+        "ARR Movements Net Movement",
+        "ARR Movements Quick Ratio",
+        "ARR Movements Bridge Opening",
+        "ARR Movements Bridge New",
+        "ARR Movements Bridge Reactivation",
+        "ARR Movements Bridge Expansion",
+        "ARR Movements Bridge Contraction",
+        "ARR Movements Bridge Churn",
+        "ARR Movements Bridge Closing",
+        "ARR Movements Bridge Axis Base"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements ARR Before\", [ARR Movements ARR Before],\n    \"ARR Movements Amount\", [ARR Movements Amount],\n    \"ARR Movements ARR After\", [ARR Movements ARR After],\n    \"ARR Movements Change Size\", [ARR Movements Change Size],\n    \"ARR Movements Closing ARR\", [ARR Movements Closing ARR],\n    \"ARR Movements Bridge Net New Line\", [ARR Movements Bridge Net New Line],\n    \"ARR Movements Customers\", [ARR Movements Customers],\n    \"ARR Movements Churned\", [ARR Movements Churned],\n    \"ARR Movements Net Movement\", [ARR Movements Net Movement],\n    \"ARR Movements Quick Ratio\", [ARR Movements Quick Ratio],\n    \"ARR Movements Bridge Opening\", [ARR Movements Bridge Opening],\n    \"ARR Movements Bridge New\", [ARR Movements Bridge New],\n    \"ARR Movements Bridge Reactivation\", [ARR Movements Bridge Reactivation],\n    \"ARR Movements Bridge Expansion\", [ARR Movements Bridge Expansion],\n    \"ARR Movements Bridge Contraction\", [ARR Movements Bridge Contraction],\n    \"ARR Movements Bridge Churn\", [ARR Movements Bridge Churn],\n    \"ARR Movements Bridge Closing\", [ARR Movements Bridge Closing],\n    \"ARR Movements Bridge Axis Base\", [ARR Movements Bridge Axis Base]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-31de73cacb",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_kpi_arr"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Closing ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR period change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H34\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Closing ARR\", [ARR Movements Closing ARR]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR period change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H34\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-33affbe6b5",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_kpi_customers"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Customers"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H38\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Customers\", [ARR Movements Customers]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H38\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-47306341da",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_kpi_quick"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Quick Ratio"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Quick ratio\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H36\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Quick Ratio\", [ARR Movements Quick Ratio]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Quick ratio\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H36\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-75e7d28f80",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_kpi_net_new"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Net Movement"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Net new ARR change\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H35\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Net Movement\", [ARR Movements Net Movement]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Net new ARR change\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H35\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-87ded80a08",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_kpi_lost"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Churned"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR churn rate\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H37\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Churned\", [ARR Movements Churned]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"ARR churn rate\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H37\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-9458f8f217",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_opening_closing"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements Bridge Opening",
+        "ARR Movements Bridge New",
+        "ARR Movements Bridge Reactivation",
+        "ARR Movements Bridge Expansion",
+        "ARR Movements Bridge Contraction",
+        "ARR Movements Bridge Churn",
+        "ARR Movements Bridge Closing",
+        "ARR Movements Bridge Axis Base"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements Bridge Opening\", [ARR Movements Bridge Opening],\n    \"ARR Movements Bridge New\", [ARR Movements Bridge New],\n    \"ARR Movements Bridge Reactivation\", [ARR Movements Bridge Reactivation],\n    \"ARR Movements Bridge Expansion\", [ARR Movements Bridge Expansion],\n    \"ARR Movements Bridge Contraction\", [ARR Movements Bridge Contraction],\n    \"ARR Movements Bridge Churn\", [ARR Movements Bridge Churn],\n    \"ARR Movements Bridge Closing\", [ARR Movements Bridge Closing],\n    \"ARR Movements Bridge Axis Base\", [ARR Movements Bridge Axis Base]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-b1719dd76f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_accounts"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [],
+      "measures": [
+        "ARR Movements ARR Before",
+        "ARR Movements Amount",
+        "ARR Movements ARR After",
+        "ARR Movements Change Size"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"ARR Movements ARR Before\", [ARR Movements ARR Before],\n    \"ARR Movements Amount\", [ARR Movements Amount],\n    \"ARR Movements ARR After\", [ARR Movements ARR After],\n    \"ARR Movements Change Size\", [ARR Movements Change Size]\n),\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))\n)"
+    },
+    {
+      "id": "arr-eb7c56e734",
+      "kinds": [
+        "visual"
+      ],
+      "page": "ARR",
+      "visuals": [
+        "arrmov_arr_trend"
+      ],
+      "visual_types": [
+        "lineChart"
+      ],
+      "group_by": [
+        "Month[Year]",
+        "Month[Month Name]"
+      ],
+      "measures": [
+        "ARR Movements Closing ARR"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"}))",
+        "KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Month'[Year],\n    'Month'[Month Name],\n    KEEPFILTERS(FILTER(ALL('ARR Movements Group'[ARR Movements Group Fields]), 'ARR Movements Group'[ARR Movements Group Fields] IN {\"'account'[Name]\"})),\n    KEEPFILTERS(FILTER(ALL('Win-back Window'[Win-back Window]), 'Win-back Window'[Win-back Window] = 90)),\n    \"ARR Movements Closing ARR\", [ARR Movements Closing ARR]\n)"
+    }
+  ],
+  "skipped": [
+    {
+      "visual": "arrmov_accounts",
+      "visual_type": "tableEx",
+      "reason": "field parameter",
+      "detail": "the measure or column shown depends on the reader's pick",
+      "coverage": "measures_only"
+    }
+  ]
+}

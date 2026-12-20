@@ -1,0 +1,282 @@
+{
+  "page": {
+    "id": "5ea9f4275edf4c11b5b5",
+    "slug": "pipeline",
+    "displayName": "Pipeline",
+    "hidden": false
+  },
+  "slicers_applied": [],
+  "queries": [
+    {
+      "id": "pipeline-5f10c30813",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_kpi_due"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Open Due This Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H13\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Open Due This Quarter\", [Open Due This Quarter]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H13\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-6502fed6fa",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_kpi_coverage"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Next Quarter Coverage"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Pipeline coverage\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H08\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Next Quarter Coverage\", [Next Quarter Coverage]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Pipeline coverage\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H08\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-7643006a20",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_by_close_month"
+      ],
+      "visual_types": [
+        "columnChart"
+      ],
+      "group_by": [
+        "opportunity[Close Year]",
+        "opportunity[Close Month Name]"
+      ],
+      "measures": [
+        "Pipeline Not Yet Due",
+        "Overdue Pipeline"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))",
+        "KEEPFILTERS(FILTER(ALL('opportunity'[Close Month In Open Range]), 'opportunity'[Close Month In Open Range] IN {TRUE}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Close Year],\n    'opportunity'[Close Month Name],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"})),\n    KEEPFILTERS(FILTER(ALL('opportunity'[Close Month In Open Range]), 'opportunity'[Close Month In Open Range] IN {TRUE})),\n    \"Pipeline Not Yet Due\", [Pipeline Not Yet Due],\n    \"Overdue Pipeline\", [Overdue Pipeline]\n)"
+    },
+    {
+      "id": "pipeline-90942f977a",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_kpi_at_risk"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "At-Risk Pipeline"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"At-risk share\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H07\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"At-Risk Pipeline\", [At-Risk Pipeline]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"At-risk share\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H07\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-abf0389ac2",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_open_opportunities"
+      ],
+      "visual_types": [
+        "tableEx"
+      ],
+      "group_by": [
+        "opportunity[Name]",
+        "account[Name]",
+        "opportunity[Type]",
+        "opportunity[StageName]",
+        "opportunity[CloseDate]"
+      ],
+      "measures": [
+        "Days In Current Stage",
+        "Deal Status",
+        "Open Pipeline"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[Name],\n    'account'[Name],\n    'opportunity'[Type],\n    'opportunity'[StageName],\n    'opportunity'[CloseDate],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"})),\n    \"Days In Current Stage\", [Days In Current Stage],\n    \"Deal Status\", [Deal Status],\n    \"Open Pipeline\", [Open Pipeline]\n)"
+    },
+    {
+      "id": "pipeline-cc9d925c76",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_by_region"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "account[Region__c]"
+      ],
+      "measures": [
+        "Open Pipeline"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'account'[Region__c],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"})),\n    \"Open Pipeline\", [Open Pipeline]\n)"
+    },
+    {
+      "id": "pipeline-e0d795b514",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_kpi_projected"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Projected Attainment This Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Forecast attainment\"}))",
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H09\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Projected Attainment This Quarter\", [Projected Attainment This Quarter]\n),\n    KEEPFILTERS(FILTER(ALL('Card Band'[Metric]), 'Card Band'[Metric] IN {\"Forecast attainment\"})),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H09\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-eb5cdbbfee",
+      "kinds": [
+        "default"
+      ],
+      "page": "Pipeline",
+      "visuals": [],
+      "visual_types": [],
+      "group_by": [],
+      "measures": [
+        "Pipeline Not Yet Due",
+        "Overdue Pipeline",
+        "Open Pipeline",
+        "At-Risk Pipeline",
+        "Next Quarter Coverage",
+        "Open Due This Quarter",
+        "Projected Attainment This Quarter",
+        "Won This Quarter",
+        "Days In Current Stage",
+        "Deal Status",
+        "Outlook Won",
+        "Outlook Expected",
+        "Outlook Not Expected",
+        "Outlook Quota"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Pipeline Not Yet Due\", [Pipeline Not Yet Due],\n    \"Overdue Pipeline\", [Overdue Pipeline],\n    \"Open Pipeline\", [Open Pipeline],\n    \"At-Risk Pipeline\", [At-Risk Pipeline],\n    \"Next Quarter Coverage\", [Next Quarter Coverage],\n    \"Open Due This Quarter\", [Open Due This Quarter],\n    \"Projected Attainment This Quarter\", [Projected Attainment This Quarter],\n    \"Won This Quarter\", [Won This Quarter],\n    \"Days In Current Stage\", [Days In Current Stage],\n    \"Deal Status\", [Deal Status],\n    \"Outlook Won\", [Outlook Won],\n    \"Outlook Expected\", [Outlook Expected],\n    \"Outlook Not Expected\", [Outlook Not Expected],\n    \"Outlook Quota\", [Outlook Quota]\n),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-ec28d76b62",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_by_stage"
+      ],
+      "visual_types": [
+        "clusteredBarChart"
+      ],
+      "group_by": [
+        "opportunity[StageName]"
+      ],
+      "measures": [
+        "Open Pipeline"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'opportunity'[StageName],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"})),\n    \"Open Pipeline\", [Open Pipeline]\n)"
+    },
+    {
+      "id": "pipeline-ecee45aa67",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_kpi_won"
+      ],
+      "visual_types": [
+        "cardVisual"
+      ],
+      "group_by": [],
+      "measures": [
+        "Won This Quarter"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H14\"}))",
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n    \"Won This Quarter\", [Won This Quarter]\n),\n    KEEPFILTERS(FILTER(ALL('Card Help'[Key]), 'Card Help'[Key] IN {\"H14\"})),\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))\n)"
+    },
+    {
+      "id": "pipeline-f204f5b54f",
+      "kinds": [
+        "visual"
+      ],
+      "page": "Pipeline",
+      "visuals": [
+        "pipeline_outlook"
+      ],
+      "visual_types": [
+        "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+      ],
+      "group_by": [
+        "Outlook Quarter[Quarter]"
+      ],
+      "measures": [
+        "Outlook Won",
+        "Outlook Expected",
+        "Outlook Not Expected",
+        "Outlook Quota"
+      ],
+      "filters": [
+        "KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"}))"
+      ],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Outlook Quarter'[Quarter],\n    KEEPFILTERS(FILTER(ALL('Drill Scope'[Scope]), 'Drill Scope'[Scope] IN {\"Pipeline\"})),\n    \"Outlook Won\", [Outlook Won],\n    \"Outlook Expected\", [Outlook Expected],\n    \"Outlook Not Expected\", [Outlook Not Expected],\n    \"Outlook Quota\", [Outlook Quota]\n)"
+    }
+  ],
+  "skipped": []
+}
