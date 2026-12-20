@@ -1,0 +1,11 @@
+target/
+dbt_packages/
+logs/
+.env
+*.p8
+*.pem
+profiles.yml
+.user.yml
+__pycache__/
+.venv/
+parity/work/
